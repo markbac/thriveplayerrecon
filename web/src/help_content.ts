@@ -1,6 +1,6 @@
 /**
  * Shared texts, view descriptions, UK GDPR warnings and help sections for the web app.
- * Equivalent to the desktop help sections in src/app.py.
+ * The app's built-in help sections.
  */
 import * as rc from './reconcile_core';
 

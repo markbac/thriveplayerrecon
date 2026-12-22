@@ -129,15 +129,11 @@ describe('Web App Privacy Baseline (#14) and UI Screens (#18-#24)', () => {
     vi.unstubAllGlobals();
   });
 
-  it('runs Thrive only (no FA report) and links to the Windows app', async () => {
+  it('runs Thrive only (no FA report)', async () => {
     const root = document.createElement('div');
     document.body.appendChild(root);
     const app = new WebApp(root, makeMockStorage());
-    const winLink = root.querySelector('#nav-windows-app') as HTMLAnchorElement;
-    expect(winLink.getAttribute('href')).toBe(
-      'https://github.com/markbac/thriveplayerrecon/releases/latest'
-    );
-    expect(winLink.getAttribute('rel')).toContain('noopener');
+    expect(root.querySelector('#nav-windows-app')).toBeNull(); // the Windows app was retired
 
     const thBytes = await createThriveBuffer();
     // a lone Thrive export in the FA box is moved to the Thrive box

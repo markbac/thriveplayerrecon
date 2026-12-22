@@ -4,6 +4,10 @@ All notable changes are recorded here. The format follows [Keep a Changelog](htt
 
 ## [Unreleased]
 
+### Removed
+- The Windows desktop app (`PlayerReconcile-<version>.exe`) is retired. The web app does everything it did and works offline from the zip; encrypted club data files made by the Windows app still open in it. Releases now carry the offline web zip only, and the **Download Windows app** link has gone from the top bar
+- The Python engine and its tests. The results it gave are kept as recorded expected results, and the web app's tests still check against them
+
 ## [1.12.2] - 2026-11-25
 
 ### Security

@@ -3,7 +3,7 @@
  * notes on coaches (kept against
  * a one-way hash of the coach's FAN ID), stored in this browser under its own key. It can be moved to another
  * computer in an encrypted file: AES-256-GCM with a key from the passphrase (PBKDF2-SHA256), the same format as the
- * desktop app (src/club_data.py, src/left_club.py and src/paid_outside.py), so either app opens the other's file.
+ * retired Windows desktop app, so files that app made still open.
  * Nothing is uploaded.
  */
 import * as rc from './reconcile_core';
@@ -394,7 +394,7 @@ export async function exportEncrypted(data: ClubData, passphrase: string): Promi
   }, null, 2);
 }
 
-/** Open an encrypted club data file (from this app or the desktop app). */
+/** Open an encrypted club data file (from this app or the retired Windows app). */
 export async function importEncrypted(text: string, passphrase: string): Promise<ClubData> {
   let salt: Uint8Array;
   let iv: Uint8Array;

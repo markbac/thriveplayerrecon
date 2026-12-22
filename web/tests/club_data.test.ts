@@ -52,7 +52,7 @@ describe('Coach notes and the encrypted club data file', () => {
     expect(cd.note_for(cd.merge(older, newer).coach_notes, coach())).toBe('new');
   });
 
-  it('round-trips encrypted, rejects a wrong passphrase, and opens the desktop app file', async () => {
+  it('round-trips encrypted, rejects a wrong passphrase, and opens a file from the retired Windows app', async () => {
     const data = {
       left_players: [{ id: 'a'.repeat(64), marked: '2026-11-20' }],
       coach_notes: cd.set_note({}, coach(), 'DBS renewal started'),
@@ -64,7 +64,7 @@ describe('Coach notes and the encrypted club data file', () => {
     await expect(cd.importEncrypted(text, 'wrong passphrase')).rejects.toThrow(/Wrong passphrase/);
     await expect(cd.importEncrypted('{"x":1}', 'a long passphrase')).rejects.toThrow(/not a club data file/);
     await expect(cd.exportEncrypted(data, 'short')).rejects.toThrow(/at least 8/);
-    const desktop = readFileSync(path.resolve(__dirname, '../../tests/parity/club_data_vector.prdata'), 'utf8');
+    const desktop = readFileSync(path.resolve(__dirname, './parity/club_data_vector.prdata'), 'utf8');
     const opened = await cd.importEncrypted(desktop, 'correct horse battery');
     expect(cd.note_for(opened.coach_notes, coach())).toBe('Safeguarding course booked');
     expect(opened.left_players[0].id).toBe('2908b52881dc97994ae1ebb16fa25d0a978544557a473fcebfc29d1e6481da5b');

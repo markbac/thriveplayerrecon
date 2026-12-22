@@ -15,9 +15,9 @@ The FA report itself carries a warning that copies must be destroyed when no lon
 
 | Measure | Detail |
 | --- | --- |
-| Local only | All processing happens on the user's computer (in the desktop app or inside the visitor's browser in the web app). Neither version uploads files, makes network connections with player data, or sends telemetry |
+| Local only | All processing happens on the user's computer, inside the browser. The app does not upload files, makes network connections with player data, or sends telemetry |
 | Web hosting does not create a processor | Hosting the static web app (for example on GitHub Pages) serves only the application code. The FA report, Thrive export and managers file are read, compared and exported locally in the browser and never leave the user's device, so hosting does not make the host or club a processor of uploaded player data |
-| Nothing stored between runs | Players are held in memory while the app or browser tab is open. The desktop settings file (`%APPDATA%\PlayerReconcile\config.json`) and web settings (`localStorage`) contain team mappings and preferences only, never player data. The only exception is opt-in: ticking **Remember managers list on this device** keeps a copy of the managers file (adult staff names, roles, teams and contact details, no player data) in `localStorage` until it is unticked |
+| Nothing stored between runs | Players are held in memory while the app or browser tab is open. The settings in the browser (`localStorage`) contain team mappings and preferences only, never player data. The only exception is opt-in: ticking **Remember managers list on this device** keeps a copy of the managers file (adult staff names, roles, teams and contact details, no player data) in `localStorage` until it is unticked |
 | No change to source systems | The tool only reads the exports |
 | Warning banner | A data protection notice is shown across the top of the app at all times, with a link to this guidance |
 | Warning on every export | A UK GDPR warning appears each time any export button is clicked. Clicking Cancel creates nothing |
@@ -42,7 +42,7 @@ The web version enforces "your data never leaves your computer" by design and ve
 
 Pasting into WhatsApp copies personal data onto every device in the chat and into backups, outside the club's control. The tool therefore warns before showing the text, adds a data protection footnote to every message, and keeps medical details in a separate message. Send it only to the manager and assistant who need it, never to a large group, and ask them to delete it afterwards. The managers file holds adults' names and optionally phone numbers and emails: keep it secure like the other files. It is never committed to the repository.
 
-**Send to <Manager> on WhatsApp** (web and desktop apps) builds a `https://wa.me/<number>?text=<message>` link. Following it is the user's own action and is the same as pasting the message into WhatsApp, except that the message text is carried in the link: it passes through WhatsApp's `wa.me` redirect and can stay in the browser's history. The app itself still makes no network requests (`connect-src 'none'`). Use the button only for the intended manager, and clear browser history on shared computers.
+**Send to <Manager> on WhatsApp** builds a `https://wa.me/<number>?text=<message>` link. Following it is the user's own action and is the same as pasting the message into WhatsApp, except that the message text is carried in the link: it passes through WhatsApp's `wa.me` redirect and can stay in the browser's history. The app itself still makes no network requests (`connect-src 'none'`). Use the button only for the intended manager, and clear browser history on shared computers.
 
 **Remember managers list on this device** keeps the managers file (adults' names, roles, teams, phone numbers and emails) in the browser until it is unticked. It is off by default; do not use it on shared computers.
 

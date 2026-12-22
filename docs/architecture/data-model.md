@@ -1,6 +1,6 @@
 # Data model
 
-The engine works with plain Python dataclasses. Nothing is stored between runs except the settings file.
+The engine works with plain TypeScript objects. Nothing about players is stored between runs: browser storage holds settings, one-way codes and coach notes only.
 
 ```mermaid
 classDiagram
@@ -72,11 +72,11 @@ classDiagram
 | `Row` | One pairing or one unpaired player | Carries the source records, so reports can reach any field without another lookup |
 | `Staff` | A manager or assistant manager from the optional managers file | `kind` is manager, assistant or other, from the role text |
 | `Result` | The whole reconciliation | `teams` maps a team label to a list of source and row, where source is Both, FA only, Thrive only or No FA needed (groups mapped to ignore) |
-| Team mapping | Settings file and defaults | A dictionary from Thrive team to FA team name, or to none for ignore |
+| Team mapping | Browser storage and defaults | A dictionary from Thrive team to FA team name, or to none for ignore |
 
 ## Optional field lookup
 
-Thrive fields such as medical information are found by heading text, not position. Each logical field has a list of accepted headings, matched exactly, then by prefix, then by containment. This is what lets the tool cope with extra columns and the club's own wording such as *wwfc photography policy*. The lists are `THRIVE_FIELDS` and `FA_FIELDS` in `reconcile_core.py`.
+Thrive fields such as medical information are found by heading text, not position. Each logical field has a list of accepted headings, matched exactly, then by prefix, then by containment. This is what lets the tool cope with extra columns and the club's own wording such as *wwfc photography policy*. The lists are `THRIVE_FIELDS` and `FA_FIELDS` in `reconcile_core.ts`.
 
 `THRIVE_OPTIONAL_ITEMS` ties each Thrive *Manage table columns* item to the fields it fills (one item, such as Medical, can add several columns) and to what the tool uses it for. `missing_thrive_items` uses it to tell the user exactly which items to add. `THRIVE_REQUIRED_ITEMS` does the same for the essential columns (Name, Date of birth, Teams).
 

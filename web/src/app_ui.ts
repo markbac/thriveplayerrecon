@@ -150,9 +150,6 @@ function loadExcelIo(): Promise<typeof import('./excel_io')> {
 /** Error the background worker reported about the files themselves (not a worker start-up failure). */
 class WorkerReportedError extends Error {}
 
-/** Latest GitHub release, where the Windows app (.exe) can be downloaded. */
-export const WINDOWS_APP_URL = 'https://github.com/markbac/thriveplayerrecon/releases/latest';
-
 const FOCUSABLE =
   'a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
@@ -270,7 +267,6 @@ export class WebApp {
           <button type="button" id="nav-help-exports">Getting the exports</button>
           <button type="button" id="nav-help-privacy">Data protection</button>
           <a href="./PlayerReconcile-web-offline.zip" download="PlayerReconcile-web-offline.zip" class="nav-download-link" id="nav-offline-zip" title="Download the web app as a zip to run locally offline">Download offline copy (.zip)</a>
-          <a href="${WINDOWS_APP_URL}" target="_blank" rel="noopener noreferrer" class="nav-download-link" id="nav-windows-app" title="Opens the latest release on GitHub. Download the PlayerReconcile .exe file there to run the Windows app">Download Windows app</a>
           <button type="button" id="nav-about">About</button>
         </nav>
       </header>
@@ -598,7 +594,7 @@ export class WebApp {
             <p class="view-desc panel-top-desc" id="left-note"></p>
             <div class="panel-top-actions">
               <button type="button" id="btn-left-clear">Clear marks no longer needed</button>
-              <button type="button" id="btn-clubdata-export" title="Left the club marks and coach notes, encrypted with a passphrase, to move to another computer (this app or the Windows app)">Export club data (encrypted)...</button>
+              <button type="button" id="btn-clubdata-export" title="Left the club marks and coach notes, encrypted with a passphrase, to move to another computer">Export club data (encrypted)...</button>
               <input type="file" id="input-clubdata-import" accept=".prdata,.json,application/json,text/plain,application/octet-stream" hidden />
               <button type="button" id="btn-clubdata-import" title="Open an encrypted club data file from another computer">Import club data...</button>
             </div>
