@@ -5,6 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="description" content="Compares the FA player registration report with the Thrive export, flags data quality problems and makes team sheets. Everything stays in your browser." />
     <meta name="nt-app-version" content="" />
+    <meta name="nt-app-date" content="" />
+    <meta name="nt-app-help" content="#nav-help-quick" />
     <meta
       http-equiv="Content-Security-Policy"
       content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none';"
@@ -17,6 +19,14 @@
   </head>
   <body>
     <div id="app" class="nt-shell-page"></div>
+    <template id="nt-about-more">
+      <ul>
+        <li>Everything stays in your browser: the files you load are never uploaded, and the page makes no network requests.</li>
+        <li>Help ▾ has the guide, how to get the exports, data protection and what's new.</li>
+        <li>Help ▾ → Download offline copy gives a zip that runs without the internet.</li>
+        <li>Press <kbd>F1</kbd> for help.</li>
+      </ul>
+    </template>
     <script type="module" src="./src/main.ts"></script>
   </body>
 </html>
