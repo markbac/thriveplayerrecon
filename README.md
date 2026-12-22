@@ -106,6 +106,7 @@ web/                     the client-side web application (TypeScript + Vite)
   src/reconcile_core.ts  the reconciliation engine
   src/excel_io.ts        browser Excel/CSV reading and styled Excel/Zip writing
   src/app_ui.ts          accessible web UI, tabs, modals and settings
+  public/nt/             the shared Neutralino UI kit (look, light and dark, Appearance, About); update it with the kit's tools/sync.py
   tests/                 Vitest suite, with the recorded parity results in tests/parity/
 docs/                    guides and architecture
 ```

@@ -10,6 +10,7 @@ web/
   src/excel_io.ts         reading the exports and writing the Excel files and zips
   src/app_ui.ts           the screens, tabs, dialogs and settings
   src/help_content.ts     the built-in help
+  public/nt/              the shared Neutralino UI kit, copied in by the kit's tools/sync.py: do not edit here
   tests/                  Vitest suite, with recorded expected results in tests/parity/
 .github/workflows/        build-release.yml and deploy-web.yml
 docs/                     guides and architecture

@@ -1,19 +1,22 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB" data-app-type="work">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="theme-color" content="#1f4e79" />
+    <meta name="description" content="Compares the FA player registration report with the Thrive export, flags data quality problems and makes team sheets. Everything stays in your browser." />
+    <meta name="nt-app-version" content="" />
     <meta
       http-equiv="Content-Security-Policy"
       content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none';"
     />
     <title>Player Reconciliation: FA vs Thrive</title>
     <link rel="icon" type="image/png" href="./logo_32.png" />
+    <link rel="stylesheet" href="./nt/nt.css" />
+    <script src="./nt/nt.js"></script>
     <link rel="stylesheet" href="./src/styles.css" />
   </head>
   <body>
-    <div id="app"></div>
+    <div id="app" class="nt-shell-page"></div>
     <script type="module" src="./src/main.ts"></script>
   </body>
 </html>

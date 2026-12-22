@@ -239,7 +239,7 @@ Thrive and the FA name teams differently, for example *U07 Eagles* and *Wilpshir
 
 The web app provides the same tabs, matching rules and exports inside your browser on Windows, Mac, Chromebook and tablet:
 
-- **Top bar:** stays at the top of the page as you scroll, so Help, About and the downloads are always in reach.
+- **Top bar:** stays at the top of the page as you scroll. It holds the tabs (behind ☰ on a phone), the **Help** menu (How to use, Getting the exports, Data protection, Download offline copy and About this app), ◐ for light or dark mode and colour, and the Neutralino mark, which shows the version
 
 - **Choosing files:** drag and drop the FA report and Thrive export onto the Step 1 boxes, or click **Browse...** (browsers do not allow a web page to look in your Downloads folder, so the files have to be chosen)
 - **Team files download:** clicking **Export team files for managers** downloads a single `.zip` archive (`Team_files_YYYY-MM-DD.zip`) containing one Excel file per team inside a dated folder

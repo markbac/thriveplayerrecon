@@ -4,6 +4,9 @@ All notable changes are recorded here. The format follows [Keep a Changelog](htt
 
 ## [Unreleased]
 
+### Changed
+- Web app: the shared Neutralino UI look (the same as the maintainer's other apps). The tabs are in the top bar, behind ☰ on phones; Help, Getting the exports, Data protection, the offline copy and About are in a **Help** menu; light and dark mode and colour choice are under ◐. Result rows keep the same colours as the colour key and the Excel files, with darker versions in dark mode. The version is in the status bar and in About
+
 ### Removed
 - The Windows desktop app (`PlayerReconcile-<version>.exe`) is retired. The web app does everything it did and works offline from the zip; encrypted club data files made by the Windows app still open in it. Releases now carry the offline web zip only, and the **Download Windows app** link has gone from the top bar
 - The Python engine and its tests. The results it gave are kept as recorded expected results, and the web app's tests still check against them

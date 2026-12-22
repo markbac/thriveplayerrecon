@@ -254,22 +254,45 @@ export class WebApp {
   }
 
   private renderShell(): void {
+    // the UI kit's About (the Neutralino mark) shows this version
+    document
+      .querySelector('meta[name="nt-app-version"]')
+      ?.setAttribute('content', `${rc.VERSION} (created ${rc.BUILD_DATETIME})`);
     this.root.innerHTML = `
-      <header class="app-header">
-        <div class="app-brand">
-          <img src="./logo_32.png" alt="" aria-hidden="true" />
-          <h1>${rc.APP_TITLE}: FA vs Thrive</h1>
-          <span class="app-version-badge" id="version-badge">v${rc.VERSION}</span>
-          <span class="app-version-badge" id="build-date-badge">Created ${rc.BUILD_DATETIME}</span>
+      <header class="nt-top">
+        <div class="nt-header">
+          <h1 class="nt-brand">
+            <span class="nt-app-logo" aria-hidden="true"><img src="./logo_32.png" alt="" /></span>
+            <span class="nt-brand-app">${rc.APP_TITLE}</span>
+            <span class="app-brand-sub">FA vs Thrive</span>
+          </h1>
+          <div class="nt-spacer"></div>
+          <div class="nt-actions">
+            <button type="button" class="nt-btn" id="nav-help-menu" data-nt-menu="#help-menu" aria-haspopup="menu" title="Help, data protection, offline copy and About">Help <span aria-hidden="true">▾</span></button>
+            <button type="button" class="nt-icon-btn" data-nt-appearance aria-label="Appearance" title="Appearance">◐</button>
+            <button type="button" class="nt-icon-btn nt-suite-mark" data-nt-about aria-label="About the UI" title="About"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 25V7l5.1 5.6M23.5 7v18l-5.1-5.6" /><circle cx="16" cy="16" r="3.4" /><ellipse cx="16" cy="16" rx="13.4" ry="5" transform="rotate(-24 16 16)" stroke="var(--nt-accent)" stroke-width="1.8" /></svg></button>
+          </div>
+          <div class="nt-menu" id="help-menu" role="menu" aria-label="Help" hidden>
+            <button type="button" role="menuitem" id="nav-help-quick">How to use (F1)</button>
+            <button type="button" role="menuitem" id="nav-help-exports">Getting the exports</button>
+            <button type="button" role="menuitem" id="nav-help-privacy">Data protection</button>
+            <a role="menuitem" href="./PlayerReconcile-web-offline.zip" download="PlayerReconcile-web-offline.zip" id="nav-offline-zip" title="Download the web app as a zip to run locally offline">Download offline copy (.zip)</a>
+            <button type="button" role="menuitem" id="nav-about">About this app and what's new</button>
+          </div>
         </div>
-        <nav class="app-nav-actions" aria-label="Application menu">
-          <button type="button" id="nav-help-quick">How to use (F1)</button>
-          <button type="button" id="nav-help-exports">Getting the exports</button>
-          <button type="button" id="nav-help-privacy">Data protection</button>
-          <a href="./PlayerReconcile-web-offline.zip" download="PlayerReconcile-web-offline.zip" class="nav-download-link" id="nav-offline-zip" title="Download the web app as a zip to run locally offline">Download offline copy (.zip)</a>
-          <button type="button" id="nav-about">About</button>
+        <nav class="nt-nav" id="tabs" role="tablist" aria-label="Reconciliation sections">
+          <button type="button" role="tab" class="tab-btn" id="tab-btn-results" aria-selected="true" aria-controls="panel-results" data-tab="results">Results</button>
+          <button type="button" role="tab" class="tab-btn" id="tab-btn-teams" aria-selected="false" aria-controls="panel-teams" data-tab="teams">Team sheets</button>
+          <button type="button" role="tab" class="tab-btn" id="tab-btn-not-paying" aria-selected="false" aria-controls="panel-not-paying" data-tab="not-paying">Not paying</button>
+          <button type="button" role="tab" class="tab-btn" id="tab-btn-consents" aria-selected="false" aria-controls="panel-consents" data-tab="consents">Missing consents</button>
+          <button type="button" role="tab" class="tab-btn" id="tab-btn-coaches" aria-selected="false" aria-controls="panel-coaches" data-tab="coaches">Coaches</button>
+          <button type="button" role="tab" class="tab-btn" id="tab-btn-left" aria-selected="false" aria-controls="panel-left" data-tab="left">Left the club</button>
+          <button type="button" role="tab" class="tab-btn" id="tab-btn-paid" aria-selected="false" aria-controls="panel-paid" data-tab="paid">Paying outside Thrive</button>
+          <button type="button" role="tab" class="tab-btn" id="tab-btn-mappings" aria-selected="false" aria-controls="panel-mappings" data-tab="mappings">Team mappings</button>
         </nav>
       </header>
+
+      <main>
 
       <section class="gdpr-banner" role="region" aria-label="Data protection notice">
         <p id="banner-text"></p>
@@ -360,18 +383,8 @@ export class WebApp {
         Start here: choose your Thrive export (and the FA report, to check FA registration) in Step 1, then click Reconcile.
       </div>
 
-      <!-- Main Tabs -->
-      <main class="tabs-container">
-        <div class="tablist" role="tablist" aria-label="Reconciliation sections">
-          <button type="button" role="tab" class="tab-btn" id="tab-btn-results" aria-selected="true" aria-controls="panel-results" data-tab="results">Results</button>
-          <button type="button" role="tab" class="tab-btn" id="tab-btn-teams" aria-selected="false" aria-controls="panel-teams" data-tab="teams">Team sheets</button>
-          <button type="button" role="tab" class="tab-btn" id="tab-btn-not-paying" aria-selected="false" aria-controls="panel-not-paying" data-tab="not-paying">Not paying</button>
-          <button type="button" role="tab" class="tab-btn" id="tab-btn-consents" aria-selected="false" aria-controls="panel-consents" data-tab="consents">Missing consents</button>
-          <button type="button" role="tab" class="tab-btn" id="tab-btn-coaches" aria-selected="false" aria-controls="panel-coaches" data-tab="coaches">Coaches</button>
-          <button type="button" role="tab" class="tab-btn" id="tab-btn-left" aria-selected="false" aria-controls="panel-left" data-tab="left">Left the club</button>
-          <button type="button" role="tab" class="tab-btn" id="tab-btn-paid" aria-selected="false" aria-controls="panel-paid" data-tab="paid">Paying outside Thrive</button>
-          <button type="button" role="tab" class="tab-btn" id="tab-btn-mappings" aria-selected="false" aria-controls="panel-mappings" data-tab="mappings">Team mappings</button>
-        </div>
+      <!-- Main Tabs (the tab buttons are in the header) -->
+      <div class="tabs-container">
 
         <!-- Panel 1: Results (#19) -->
         <section id="panel-results" role="tabpanel" aria-labelledby="tab-btn-results" class="tabpanel">
@@ -666,6 +679,7 @@ export class WebApp {
             </div>
           </div>
         </section>
+      </div>
       </main>
 
       <footer class="status-footer" role="contentinfo">

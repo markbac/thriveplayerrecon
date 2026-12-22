@@ -4,6 +4,7 @@ import * as path from 'node:path';
 import axe from 'axe-core';
 import { WebApp } from '../src/app_ui';
 import * as settingsMod from '../src/settings';
+import * as rc from '../src/reconcile_core';
 import { createFaBuffer, createThriveBuffer, THRIVE_HEADERS } from './fixtures';
 
 function makeMockStorage(): Storage {
@@ -48,8 +49,11 @@ describe('Web App Privacy Baseline (#14) and UI Screens (#18-#24)', () => {
     const app = new WebApp(root, storage);
 
     // Initially shows "Not reconciled yet" placeholder and version
-    expect(root.querySelector('#version-badge')?.textContent).toBe('v1.12.2');
-    expect(root.querySelector('#build-date-badge')?.textContent).toContain('Created ');
+    expect(root.querySelector('#status-bar-text')?.textContent).toContain(`Version ${rc.VERSION} (created `);
+    expect(root.querySelector('.nt-brand .nt-brand-app')?.textContent).toBe(rc.APP_TITLE);
+    // the tabs are the UI kit's page bar in the header, and the help is in one menu
+    expect(root.querySelectorAll('header.nt-top > nav.nt-nav[role="tablist"] > [role="tab"]').length).toBe(8);
+    expect(root.querySelector('#help-menu #nav-help-quick')).not.toBeNull();
     expect((root.querySelector('#placeholder-results') as HTMLElement).hidden).toBe(false);
     expect(root.querySelector('#run-state-label')?.textContent).toBe('Not run yet');
 
