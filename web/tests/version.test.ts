@@ -8,4 +8,12 @@ describe('version', () => {
     const pkg = JSON.parse(readFileSync(path.resolve(__dirname, '../package.json'), 'utf8'));
     expect(rc.VERSION).toBe(pkg.version);
   });
+
+  it("gives the UI kit's About a date, Help and more about the app", () => {
+    const html = readFileSync(path.resolve(__dirname, '../index.html'), 'utf8');
+    expect(html).toContain('<meta name="nt-app-date" content="" />');
+    expect(html).toContain('<meta name="nt-app-help" content="#nav-help-quick" />');
+    expect(html).toContain('<template id="nt-about-more">');
+    expect(rc.BUILD_DATE === '' || /^\d{4}-\d{2}-\d{2}$/.test(rc.BUILD_DATE)).toBe(true);
+  });
 });

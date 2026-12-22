@@ -10,6 +10,9 @@ export const VERSION = '1.12.2';
 declare const __BUILD_DATETIME__: string | undefined;
 export const BUILD_DATETIME: string =
   typeof __BUILD_DATETIME__ !== 'undefined' ? __BUILD_DATETIME__ : 'development build';
+declare const __BUILD_DATE__: string | undefined;
+/** The build date as YYYY-MM-DD, shown in the UI kit's About; empty in a development build. */
+export const BUILD_DATE: string = typeof __BUILD_DATE__ !== 'undefined' ? __BUILD_DATE__ : '';
 
 export const IGNORE = null; // mapping value meaning "this Thrive team has no FA equivalent"
 export const NO_FA = 'No FA needed';

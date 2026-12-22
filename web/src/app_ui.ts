@@ -254,10 +254,9 @@ export class WebApp {
   }
 
   private renderShell(): void {
-    // the UI kit's About (the Neutralino mark) shows this version
-    document
-      .querySelector('meta[name="nt-app-version"]')
-      ?.setAttribute('content', `${rc.VERSION} (created ${rc.BUILD_DATETIME})`);
+    // the UI kit's About (the Neutralino mark) shows this version and the date it was built
+    document.querySelector('meta[name="nt-app-version"]')?.setAttribute('content', rc.VERSION);
+    document.querySelector('meta[name="nt-app-date"]')?.setAttribute('content', rc.BUILD_DATE);
     this.root.innerHTML = `
       <header class="nt-top">
         <div class="nt-header">

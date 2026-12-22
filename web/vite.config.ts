@@ -18,10 +18,17 @@ function buildDateTime(): string {
   return `${parts.day}/${parts.month}/${parts.year} ${parts.hour}:${parts.minute}`;
 }
 
+/** Build date in UK time as YYYY-MM-DD, for the date in the UI kit's About. */
+function buildDate(): string {
+  const [day, month, year] = buildDateTime().split(' ')[0].split('/');
+  return `${year}-${month}-${day}`;
+}
+
 export default defineConfig({
   base: './',
   define: {
     __BUILD_DATETIME__: JSON.stringify(buildDateTime()),
+    __BUILD_DATE__: JSON.stringify(buildDate()),
   },
   build: {
     outDir: 'dist',
