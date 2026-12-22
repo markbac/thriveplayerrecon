@@ -209,7 +209,7 @@ To show manager and assistant manager names on team sheets, Excel files and mess
 
 If the file has phone numbers, **Copy manager phone** and **Copy assistant phone** on the Team sheets tab put the number on the clipboard. Paste it into WhatsApp to find their chat, then use **Copy for WhatsApp** to send the team details. Several teams or names in one cell can be separated by commas. Team names are matched to the FA and Thrive teams (for example `U12 Black`). Anything that does not match, and any team with no manager, is listed in the Summary sheet of the full workbook.
 
-The managers list rarely changes. The desktop app remembers the managers file you chose last time. The web app has a **Remember managers list on this device** tickbox in Step 1. When ticked, a copy of the managers file is kept in the browser's `localStorage` and chosen for you next time, so each week you only pick the FA and Thrive files. Untick it to delete the copy. Leave it unticked on shared or public computers.
+The managers list rarely changes. The web app has a **Remember managers list on this device** tickbox in Step 1. When ticked, a copy of the managers file is kept in the browser's `localStorage` and chosen for you next time, so each week you only pick the FA and Thrive files. Untick it to delete the copy. Leave it unticked on shared or public computers.
 
 ## Team mappings
 
@@ -233,15 +233,14 @@ Thrive and the FA name teams differently, for example *U07 Eagles* and *Wilpshir
 | Could not save | The Excel file is open. Close it and try again |
 | A player shows in both lists but is the same person | Their name or date of birth is too different. Correct it in one system and reconcile again, or lower the Name fuzziness a little |
 | A medical column is blank | The Thrive export did not include that field. Add **Medical** and **Medical notes** in Manage table columns |
-| Windows warns about the exe | It is not code signed. Choose **More info**, then **Run anyway**. Compare the file with `SHA256SUMS.txt` from the release if you want to check it |
 
 
 ## Using the web app
 
 The web app provides the same tabs, matching rules and exports inside your browser on Windows, Mac, Chromebook and tablet:
 
-- **Top bar:** stays at the top of the page as you scroll, so Help, About and the downloads are always in reach. **Download Windows app** opens the latest release on GitHub, where you can download the PlayerReconcile `.exe`
+- **Top bar:** stays at the top of the page as you scroll. It holds the tabs (behind ☰ on a phone), the **Help** menu (How to use, Getting the exports, Data protection, Download offline copy and About this app), ◐ for light or dark mode and colour, and the Neutralino mark, which shows the version
 
-- **Choosing files:** drag and drop the FA report and Thrive export onto the Step 1 boxes, or click **Browse...** (browsers do not allow a web page to scan your Downloads folder automatically, so **Find my latest exports** is desktop-only)
+- **Choosing files:** drag and drop the FA report and Thrive export onto the Step 1 boxes, or click **Browse...** (browsers do not allow a web page to look in your Downloads folder, so the files have to be chosen)
 - **Team files download:** clicking **Export team files for managers** downloads a single `.zip` archive (`Team_files_YYYY-MM-DD.zip`) containing one Excel file per team inside a dated folder
 - **Settings backup:** your team mappings and preferences are saved in your browser's `localStorage` (never player data). On the **Team mappings** tab, use **Export settings...** and **Import settings...** to move your mappings to another computer or save a backup before clearing browser data

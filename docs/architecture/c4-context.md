@@ -9,7 +9,7 @@ C4Context
   Person(admin, "Club administrator", "Registers players and keeps the FA and Thrive records in step")
   Person_Ext(manager, "Team manager", "Needs the players, contacts and medical details for their team")
 
-  System(tool, "Thrive Player Recon", "Windows desktop tool that reconciles the two player lists and prepares team sheets")
+  System(tool, "Thrive Player Recon", "Web app, run in the browser, that reconciles the two player lists and prepares team sheets")
 
   System_Ext(fa, "FA player registration system", "Official register of players, source of the Club - Player Report")
   System_Ext(thrive, "Thrive", "Club membership and payments, source of the data export")

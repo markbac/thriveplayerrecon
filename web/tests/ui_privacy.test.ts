@@ -4,6 +4,7 @@ import * as path from 'node:path';
 import axe from 'axe-core';
 import { WebApp } from '../src/app_ui';
 import * as settingsMod from '../src/settings';
+import * as rc from '../src/reconcile_core';
 import { createFaBuffer, createThriveBuffer, THRIVE_HEADERS } from './fixtures';
 
 function makeMockStorage(): Storage {
@@ -48,8 +49,11 @@ describe('Web App Privacy Baseline (#14) and UI Screens (#18-#24)', () => {
     const app = new WebApp(root, storage);
 
     // Initially shows "Not reconciled yet" placeholder and version
-    expect(root.querySelector('#version-badge')?.textContent).toBe('v1.12.2');
-    expect(root.querySelector('#build-date-badge')?.textContent).toContain('Created ');
+    expect(root.querySelector('#status-bar-text')?.textContent).toContain(`Version ${rc.VERSION} (created `);
+    expect(root.querySelector('.nt-brand .nt-brand-app')?.textContent).toBe(rc.APP_TITLE);
+    // the tabs are the UI kit's page bar in the header, and the help is in one menu
+    expect(root.querySelectorAll('header.nt-top > nav.nt-nav[role="tablist"] > [role="tab"]').length).toBe(8);
+    expect(root.querySelector('#help-menu #nav-help-quick')).not.toBeNull();
     expect((root.querySelector('#placeholder-results') as HTMLElement).hidden).toBe(false);
     expect(root.querySelector('#run-state-label')?.textContent).toBe('Not run yet');
 
@@ -129,15 +133,11 @@ describe('Web App Privacy Baseline (#14) and UI Screens (#18-#24)', () => {
     vi.unstubAllGlobals();
   });
 
-  it('runs Thrive only (no FA report) and links to the Windows app', async () => {
+  it('runs Thrive only (no FA report)', async () => {
     const root = document.createElement('div');
     document.body.appendChild(root);
     const app = new WebApp(root, makeMockStorage());
-    const winLink = root.querySelector('#nav-windows-app') as HTMLAnchorElement;
-    expect(winLink.getAttribute('href')).toBe(
-      'https://github.com/markbac/thriveplayerrecon/releases/latest'
-    );
-    expect(winLink.getAttribute('rel')).toContain('noopener');
+    expect(root.querySelector('#nav-windows-app')).toBeNull(); // the Windows app was retired
 
     const thBytes = await createThriveBuffer();
     // a lone Thrive export in the FA box is moved to the Thrive box

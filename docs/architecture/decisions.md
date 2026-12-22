@@ -4,6 +4,8 @@ Short records of the main choices, with the reasons and what was given up.
 
 ## 1. A Windows desktop app packaged as a single exe
 
+**Status:** superseded by [12](#12-client-side-web-app-built-with-typescript-in-web) and [14](#14-retire-the-windows-desktop-app). Kept for the history.
+
 **Decision:** Python with tkinter, packaged with PyInstaller as one exe.
 
 **Why:** The users are volunteers on ordinary PCs. A downloaded exe needs no installer, runtime or admin rights. The data is about children, so keeping all processing on the user's own machine avoids hosting, accounts and a new data processor.
@@ -30,13 +32,13 @@ Short records of the main choices, with the reasons and what was given up.
 
 ## 4. Engine separate from GUI
 
-**Decision:** `reconcile_core.py` contains all logic and imports no GUI code. `app.py` only presents it.
+**Decision:** `reconcile_core.ts` contains all logic and no screen code. `app_ui.ts` only presents it. (It was `reconcile_core.py` and `app.py` in the Windows app.)
 
 **Why:** The logic can be run without a display, tested, and reused by another front end. It also keeps each file focused.
 
 ## 5. One file per team for sharing
 
-**Decision:** The main sharing action writes a separate Excel file per team into a dated folder.
+**Decision:** The main sharing action writes a separate Excel file per team, downloaded together as one zip.
 
 **Why:** Each manager only needs their own players. Sending a single workbook would expose every team's contacts and medical details to everyone.
 
@@ -48,17 +50,19 @@ Short records of the main choices, with the reasons and what was given up.
 
 ## 7. Settings in the user profile, defaults in code
 
-**Decision:** Settings are saved as JSON in `%APPDATA%\PlayerReconcile`. The default team mapping is in code and can be restored from the app.
+**Decision:** Settings are saved in the browser's `localStorage` and can be exported to a file and imported on another computer. The default team mapping is in code and can be restored from the app.
 
 **Why:** Settings are per user and survive upgrades. The settings file holds no player data, so it is safe to leave in place.
 
 ## 8. Single-sourced version and tag-driven release
 
-**Decision:** The version lives in `src/version.py`. A release is made by pushing a matching `v` tag, and GitHub Actions builds and publishes the exe.
+**Decision:** The version lives in `web/package.json` (and `VERSION` in `reconcile_core.ts`, checked by a test). A release is made by pushing a matching `v` tag, and GitHub Actions builds and publishes the offline zip.
 
 **Why:** A release is repeatable and not dependent on one person's machine. The build fails if the tag and version disagree. Only GitHub's own actions and the `gh` command line are used, to keep the supply chain small.
 
 ## 9. The exe is not code signed
+
+**Status:** no longer applies: there is no exe since [14](#14-retire-the-windows-desktop-app).
 
 **Decision:** Releases are unsigned. A SHA-256 checksum is published.
 
@@ -67,6 +71,8 @@ Short records of the main choices, with the reasons and what was given up.
 **Revisit:** if the tool is shared with other clubs.
 
 ## 10. No unit tests yet
+
+**Status:** superseded. The web app has a full Vitest suite, run before every deploy and release.
 
 **Decision:** The first release has no test suite. The pipeline runs a start-up self-test of the built exe only.
 
@@ -93,7 +99,7 @@ Short records of the main choices, with the reasons and what was given up.
 - **Repository layout:** Keeping `web/` in the same repository lets one pull request update rules, docs and the shared parity fixtures together.
 - **Supported browsers:** Current evergreen desktop and mobile browsers (Chromium-based Edge and Chrome, Firefox, Safari on macOS and iPadOS/iOS).
 
-**Cost:** Two implementations of the engine exist while the desktop app and web app run side by side during the pilot (mitigated by the automated parity suite).
+**Cost:** Two implementations of the engine existed while the desktop app and web app ran side by side (mitigated by the parity suite). This ended with [14](#14-retire-the-windows-desktop-app).
 
 ## 13. Enforced client-side privacy baseline for the web app
 
@@ -105,3 +111,12 @@ Short records of the main choices, with the reasons and what was given up.
 
 **Why:** Hosting the page on GitHub Pages must not make the host or club a new processor of children's personal and medical data. Technical enforcement makes that guarantee verifiable.
 
+## 14. Retire the Windows desktop app
+
+**Decision:** In December 2026 the Windows desktop app (Python, tkinter, PyInstaller) and its Python engine and tests were removed. The web app is the only version.
+
+**Why:** Every feature had to be built twice, once in each language, and the maintainer no longer used the Windows app. The web app already did everything it did, works offline from the zip, and runs on more kinds of computer.
+
+**Kept:** the results the Python engine gave are recorded in `web/tests/parity/expected_parity.json`, and the web tests still check against them, so the answers do not change. An encrypted club data file made by the Windows app (`club_data_vector.prdata`) is still opened by the tests. The Python code is in the git history.
+
+**Cost:** **Find my latest exports** (scanning the Downloads folder) and saving team files into a dated folder went with the Windows app: browsers do not allow either. Files are dropped or chosen instead, and team files come as one zip.

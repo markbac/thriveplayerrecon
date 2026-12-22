@@ -1,6 +1,6 @@
 /**
  * File reading (Excel .xlsx and CSV) and styled Excel / Zip exports in the browser (and Node tests).
- * Matches the desktop openpyxl exports (Summary, Results tabs, Not paying, Missing consents, Team sheets,
+ * Matches the exports of the retired Windows app (Summary, Results tabs, Not paying, Missing consents, Team sheets,
  * Matchday sheet, Team mapping, and one-file-per-team Zip).
  */
 import ExcelJS from 'exceljs';

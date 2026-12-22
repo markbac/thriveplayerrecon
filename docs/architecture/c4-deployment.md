@@ -2,31 +2,32 @@
 
 ## Where the tool runs
 
-The exe runs on the administrator's own Windows PC. Nothing is installed and no server is involved.
+The web app is a static site. It is served from GitHub Pages and Hostinger, or opened from the offline zip, and then runs entirely in the administrator's browser.
 
 ```mermaid
 C4Deployment
   title Deployment of Thrive Player Recon
 
-  Deployment_Node(pc, "Administrator's PC", "Windows 10 or 11") {
-    Deployment_Node(exe, "PlayerReconcile exe", "PyInstaller one-file bundle") {
-      Container(app, "Thrive Player Recon", "Python 3.12, tkinter, openpyxl", "GUI and reconciliation engine")
-    }
-    Deployment_Node(profile, "User profile", "APPDATA folder") {
-      ContainerDb(cfg, "config.json", "JSON", "Settings only, no player data")
-    }
-    Deployment_Node(docs, "Documents and Downloads", "Local folders") {
-      ContainerDb(files, "Excel files", "xlsx", "Exports in, reports out")
-    }
+  Deployment_Node(host, "Static hosting", "GitHub Pages or Hostinger") {
+    Container(site, "Site files", "HTML, JavaScript, CSS", "Served as they are, no server-side code")
+  }
+  Deployment_Node(pc, "Administrator's computer", "Any current browser") {
+    Container(app, "Thrive Player Recon", "TypeScript in the browser", "Web app, worker and engine")
+    ContainerDb(ls, "localStorage", "Browser storage", "Settings only, no player data")
+    ContainerDb(files, "Excel files", "xlsx", "Exports in, downloads out")
   }
 
-  Rel(app, cfg, "Reads and writes")
-  Rel(app, files, "Reads and writes")
+  Rel(site, app, "Loaded once into")
+  Rel(app, ls, "Reads and writes")
+  Rel(app, files, "Reads and downloads")
 ```
 
 ## Build and release pipeline
 
-GitHub Actions builds the exe and publishes releases. The workflow is `.github/workflows/build-release.yml`.
+Two workflows run on GitHub Actions:
+
+- `deploy-web.yml` tests and builds the site on every change, and publishes it to GitHub Pages and Hostinger when `main` changes
+- `build-release.yml` tests and builds the offline zip, and publishes a release when a version tag is pushed
 
 ```mermaid
 flowchart TD
@@ -35,16 +36,14 @@ flowchart TD
   trig -->|"Tag starting with v"| build
   trig -->|"Manual run"| build
 
-  subgraph build["Job: build on a Windows runner"]
-    b1["Check out and set up Python 3.12"] --> b2["Install requirements-build.txt"]
-    b2 --> b3["Read version from src/version.py"]
-    b3 --> b4{"Is this a tag?"}
-    b4 -->|"Yes"| b5["Tag must equal v plus the version"]
-    b4 -->|"No"| b6
-    b5 --> b6["Build exe with PyInstaller"]
-    b6 --> b7["Smoke test: run the exe with --self-test"]
-    b7 --> b8["Write SHA256SUMS.txt"]
-    b8 --> b9["Upload the exe as a build artifact"]
+  subgraph build["Job: test and build on an Ubuntu runner"]
+    b1["Check out and set up Node.js 22"] --> b2["Read version from web/package.json"]
+    b2 --> b3{"Is this a tag?"}
+    b3 -->|"Yes"| b4["Tag must equal v plus the version"]
+    b3 -->|"No"| b5
+    b4 --> b5["npm ci, npm test, npm run build"]
+    b5 --> b6["Name the zip and write SHA256SUMS.txt"]
+    b6 --> b7["Upload the zip as a build artifact"]
   end
 
   build --> rel{"Is this a tag?"}
@@ -53,24 +52,20 @@ flowchart TD
 
   subgraph release["Job: release on an Ubuntu runner"]
     r1["Download the artifact"] --> r2["Take release notes from CHANGELOG.md"]
-    r2 --> r3["gh release create with exe and checksums"]
+    r2 --> r3["gh release create with the zip and checksums"]
   end
-
-  release --> pub["GitHub release page"]
-  pub --> user["Administrator downloads and runs the exe"]
 ```
 
 ## Pipeline design
 
 | Aspect | Choice |
 | --- | --- |
-| Triggers | Pull requests and pushes to `main` that touch the app, scripts, requirements or the workflow. Version tags. Manual runs |
-| Release | Only on tags starting with `v`. The tag must equal `v` plus the version in `src/version.py`, otherwise the build fails |
+| Triggers | Pull requests and pushes to `main` that touch `web/`, the changelog or the workflow. Version tags. Manual runs |
+| Release | Only on tags starting with `v`. The tag must equal `v` plus the version in `web/package.json`, otherwise the build fails |
 | Permissions | Read-only by default. Only the release job has `contents: write` |
-| Dependencies | Only GitHub's own actions (checkout, setup-python, upload and download artifact) and the `gh` command line. No third-party actions |
+| Dependencies | Only GitHub's own actions (checkout, setup-node, upload and download artifact, Pages) and the `gh` command line. No third-party actions |
 | Notes | The release notes are the matching section of `CHANGELOG.md` |
-| Integrity | `SHA256SUMS.txt` is published with the exe |
-| Check | The built exe is started with `--self-test`, which proves it launches and can write Excel. This is a smoke check, not a test suite |
-| Signing | Not signed. See [decisions](decisions.md) |
+| Integrity | `SHA256SUMS.txt` is published with the zip |
+| Check | The full test suite runs before every build, so a failing test stops a deploy or release |
 
 The release steps for a maintainer are in [../development.md](../development.md#releasing).

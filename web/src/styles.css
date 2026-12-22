@@ -1,19 +1,22 @@
 :root {
-  --font-sans: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
-  --bg-page: #f5f7fa;
-  --bg-surface: #ffffff;
-  --bg-subtle: #f0f4f8;
-  --border-color: #cbd5e1;
-  --text-main: #0f172a;
-  --text-muted: #334155;
-  --brand-primary: #1f4e79;
-  --brand-hover: #163a5c;
-  --accent-blue: #0563c1;
-  --focus-ring: #005fcc;
-  --warn-red: #9c0006;
-  --ok-green: #1b5e20;
+  /* The Neutralino UI kit (public/nt/nt.css) sets the colours, fonts and light/dark; the app's names map onto it. */
+  --font-sans: var(--nt-font-sans);
+  --bg-page: var(--nt-canvas);
+  --bg-surface: var(--nt-surface);
+  --bg-subtle: var(--nt-subtle);
+  --border-color: var(--nt-border);
+  --border-control: var(--nt-border-control);
+  --text-main: var(--nt-text);
+  --text-muted: var(--nt-muted);
+  --brand-primary: var(--nt-accent);
+  --brand-hover: var(--nt-accent-hover);
+  --on-brand: var(--nt-on-accent);
+  --accent-blue: var(--nt-accent);
+  --focus-ring: var(--nt-accent);
+  --warn-red: var(--nt-bad);
+  --ok-green: var(--nt-ok);
 
-  /* Exact parity row colours from desktop app, paired with high-contrast dark text (#0f172a) */
+  /* Result row colours: the same as the exported Excel files and the colour key, with dark versions below */
   --row-ok: #e2f0d9;
   --row-warn: #fff2cc;
   --row-bad: #f8cbad;
@@ -23,6 +26,26 @@
   --source-thrive: #ddebf7;
   --source-nofa: #ededed;
   --row-unpaid: #f4a3a3;
+  --medical-text: #8b0000;
+  --medical-text-strong: #7f0000;
+  --medical-text-unpaid: #520000;
+}
+
+@media screen {
+  :root[data-theme='dark'] {
+    --row-ok: #1e3a2b;
+    --row-warn: #3d3415;
+    --row-bad: #4d2b1d;
+    --row-info: #2a303b;
+    --source-both: #1e3a2b;
+    --source-fa: #4a3220;
+    --source-thrive: #1c3552;
+    --source-nofa: #2a303b;
+    --row-unpaid: #5c2228;
+    --medical-text: #ffa3a3;
+    --medical-text-strong: #ffb8b8;
+    --medical-text-unpaid: #ffd1d1;
+  }
 }
 
 *,
@@ -33,16 +56,40 @@
 
 body {
   margin: 0;
-  font-family: var(--font-sans);
-  font-size: 14px;
-  line-height: 1.45;
-  color: var(--text-main);
-  background: var(--bg-page);
   display: flex;
   flex-direction: column;
   min-height: 100vh;
   min-height: 100dvh;
   padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* The page (#app) fills the window, with the status bar at the bottom */
+#app {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+#app > main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.app-brand-sub {
+  color: var(--nt-muted);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+/* On narrow screens the app's name needs the room */
+@media (max-width: 760px) {
+  .app-brand-sub {
+    display: none;
+  }
 }
 
 /* Visible keyboard focus throughout (#24) */
@@ -56,13 +103,15 @@ input,
 select,
 textarea {
   font-family: inherit;
-  font-size: 14px;
+  font-size: var(--nt-fs-input, 14px);
+  color: var(--text-main);
+  background: var(--bg-surface);
 }
 
-button {
+:where(main, .modal-backdrop) button {
   cursor: pointer;
-  border: 1px solid #94a3b8;
-  background: #ffffff;
+  border: 1px solid var(--border-control);
+  background: var(--bg-surface);
   color: var(--text-main);
   padding: 5px 11px;
   border-radius: 4px;
@@ -71,9 +120,9 @@ button {
   touch-action: manipulation;
 }
 
-button:hover:not(:disabled) {
-  background: #f1f5f9;
-  border-color: #64748b;
+:where(main, .modal-backdrop) button:hover:not(:disabled) {
+  background: var(--bg-subtle);
+  border-color: var(--nt-border-strong);
 }
 
 button:disabled {
@@ -83,7 +132,7 @@ button:disabled {
 
 button.btn-primary {
   background: var(--brand-primary);
-  color: #ffffff;
+  color: var(--on-brand);
   border-color: var(--brand-primary);
   font-weight: 600;
   font-size: 15px;
@@ -103,81 +152,15 @@ button.btn-link {
 }
 
 button.btn-link:hover {
-  background: #e2e8f0;
-}
-
-/* Top header bar & menu */
-.app-header {
-  /* stays at the top while scrolling, so Help, About and the downloads are always reachable */
-  position: sticky;
-  top: 0;
-  z-index: 50;
-  background: var(--brand-primary);
-  color: #ffffff;
-  padding: 6px 14px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.app-brand {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.app-brand img {
-  width: 28px;
-  height: 28px;
-}
-
-.app-brand h1 {
-  margin: 0;
-  font-size: 16px;
-  font-weight: 600;
-}
-
-.app-version-badge {
-  background: rgba(255, 255, 255, 0.18);
-  padding: 2px 8px;
-  border-radius: 12px;
-  font-size: 12px;
-  font-weight: 600;
-}
-
-.app-nav-actions {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  flex-wrap: wrap;
-}
-
-.app-nav-actions button,
-.app-nav-actions a.nav-download-link {
-  background: rgba(255, 255, 255, 0.12);
-  color: #ffffff;
-  border: 1px solid rgba(255, 255, 255, 0.35);
-  padding: 4px 10px;
-  font-size: 13px;
-  border-radius: 4px;
-  text-decoration: none;
-  font-weight: 500;
-  display: inline-flex;
-  align-items: center;
-}
-
-.app-nav-actions button:hover,
-.app-nav-actions a.nav-download-link:hover {
-  background: rgba(255, 255, 255, 0.24);
+  background: var(--nt-accent-soft);
 }
 
 /* Permanent UK GDPR Data Protection Banner (#14, #18) */
 .gdpr-banner {
-  background: #fff2cc;
-  border-bottom: 1px solid #bf9000;
-  color: #5c1313;
+  background: var(--nt-warn-bg);
+  border: 1px solid var(--nt-p-butter);
+  border-radius: var(--nt-r-md);
+  color: var(--text-main);
   padding: 6px 14px;
   display: flex;
   align-items: center;
@@ -195,14 +178,14 @@ button.btn-link:hover {
   white-space: nowrap;
   font-size: 12.5px;
   padding: 4px 10px;
-  border-color: #8c6d1f;
-  background: #fffbeb;
-  color: #3f1d0b;
+  border-color: var(--nt-p-butter);
+  background: var(--bg-surface);
+  color: var(--text-main);
 }
 
 /* Mobile compact summary bar when steps are collapsed after reconciling */
 .steps-collapsed-bar {
-  margin: 8px 14px 4px;
+  margin: 0;
   padding: 8px 12px;
   background: var(--bg-surface);
   border: 1px solid var(--border-color);
@@ -235,7 +218,7 @@ button.btn-link:hover {
   display: grid;
   grid-template-columns: 1fr auto auto;
   gap: 10px;
-  padding: 10px 14px 6px;
+  padding: 0;
   align-items: stretch;
 }
 
@@ -252,7 +235,7 @@ button.btn-link:hover {
 .step-card {
   background: var(--bg-surface);
   border: 1px solid var(--border-color);
-  border-radius: 6px;
+  border-radius: var(--nt-r-md);
   padding: 10px 12px;
   display: flex;
   flex-direction: column;
@@ -264,7 +247,7 @@ button.btn-link:hover {
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  border-bottom: 1px solid #e2e8f0;
+  border-bottom: 1px solid var(--border-color);
   padding-bottom: 4px;
 }
 
@@ -292,7 +275,7 @@ button.btn-link:hover {
 }
 
 .file-drop-row.drag-over {
-  background: #e0f2fe;
+  background: var(--nt-accent-soft);
   border-color: var(--accent-blue);
 }
 
@@ -317,14 +300,14 @@ button.btn-link:hover {
 }
 
 .file-status-box:hover {
-  border-color: #64748b;
+  border-color: var(--nt-border-strong);
 }
 
 .file-status-box.has-file {
   color: var(--text-main);
   font-weight: 600;
-  background: #f0fdf4;
-  border-color: #86efac;
+  background: var(--nt-ok-bg);
+  border-color: var(--nt-ok);
 }
 
 .step1-actions {
@@ -393,47 +376,18 @@ button.btn-link:hover {
   font-weight: 500;
 }
 
-/* Main Tabs (Results, Team sheets, Not paying, Missing consents, Team mappings) */
+/* Tab panels (the tab buttons are the kit's page bar in the header) */
 .tabs-container {
   flex: 1;
   display: flex;
   flex-direction: column;
-  padding: 0 14px 8px;
   min-height: 0;
-}
-
-.tablist {
-  display: flex;
-  gap: 4px;
-  border-bottom: 2px solid var(--border-color);
-  flex-wrap: wrap;
-}
-
-.tab-btn {
-  border: 1px solid transparent;
-  border-bottom: none;
-  background: #e2e8f0;
-  color: var(--text-main);
-  padding: 7px 14px;
-  border-radius: 6px 6px 0 0;
-  font-weight: 600;
-  font-size: 13.5px;
-  margin-bottom: -2px;
-  white-space: nowrap;
-}
-
-.tab-btn[aria-selected='true'] {
-  background: var(--bg-surface);
-  border-color: var(--border-color);
-  border-bottom: 2px solid var(--bg-surface);
-  color: var(--brand-primary);
 }
 
 .tabpanel {
   background: var(--bg-surface);
   border: 1px solid var(--border-color);
-  border-top: none;
-  border-radius: 0 0 6px 6px;
+  border-radius: var(--nt-r-md);
   padding: 10px 12px;
   flex: 1;
   display: flex;
@@ -467,9 +421,9 @@ button.btn-link:hover {
   flex: 1;
   min-width: 180px;
   padding: 6px 8px;
-  border: 1px solid #94a3b8;
+  border: 1px solid var(--border-control);
   border-radius: 4px;
-  background: #ffffff;
+  background: var(--bg-surface);
   font-weight: 600;
 }
 
@@ -514,7 +468,7 @@ button.btn-link:hover {
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.03em;
-  color: #475569;
+  color: var(--text-muted);
   margin: 8px 4px 4px;
 }
 
@@ -537,12 +491,12 @@ button.btn-link:hover {
 }
 
 .view-item-btn:hover {
-  background: #e2e8f0;
+  background: var(--bg-subtle);
 }
 
 .view-item-btn[aria-current='true'] {
   background: var(--brand-primary);
-  color: #ffffff;
+  color: var(--on-brand);
   font-weight: 600;
 }
 
@@ -550,12 +504,12 @@ button.btn-link:hover {
   font-size: 12px;
   padding: 1px 6px;
   border-radius: 10px;
-  background: rgba(15, 23, 42, 0.1);
+  background: color-mix(in srgb, currentColor 12%, transparent);
 }
 
 .view-item-btn[aria-current='true'] .view-count-pill {
-  background: rgba(255, 255, 255, 0.25);
-  color: #ffffff;
+  background: color-mix(in srgb, var(--on-brand) 22%, transparent);
+  color: var(--on-brand);
 }
 
 .matching-settings-box {
@@ -581,7 +535,7 @@ button.btn-link:hover {
 .fuzzy-input {
   width: 74px;
   padding: 3px 6px;
-  border: 1px solid #94a3b8;
+  border: 1px solid var(--border-control);
   border-radius: 4px;
 }
 
@@ -658,7 +612,7 @@ button.btn-link:hover {
 .search-input-group input[type='search'],
 .search-input-group input[type='text'] {
   padding: 5px 8px;
-  border: 1px solid #94a3b8;
+  border: 1px solid var(--border-control);
   border-radius: 4px;
   width: 220px;
 }
@@ -684,7 +638,7 @@ button.btn-link:hover {
   overflow: auto;
   -webkit-overflow-scrolling: touch;
   min-height: 280px;
-  background: #ffffff;
+  background: var(--bg-surface);
 }
 
 .placeholder-overlay {
@@ -694,7 +648,7 @@ button.btn-link:hover {
   align-items: center;
   justify-content: center;
   text-align: center;
-  background: rgba(255, 255, 255, 0.96);
+  background: color-mix(in srgb, var(--bg-surface) 96%, transparent);
   color: var(--brand-primary);
   font-size: 15px;
   padding: 24px;
@@ -714,13 +668,13 @@ table.data-table {
 table.data-table th {
   position: sticky;
   top: 0;
-  background: #f1f5f9;
+  background: var(--bg-subtle);
   color: var(--text-main);
   font-weight: 700;
   text-align: left;
   padding: 7px 10px;
-  border-bottom: 2px solid #94a3b8;
-  border-right: 1px solid #e2e8f0;
+  border-bottom: 2px solid var(--border-control);
+  border-right: 1px solid var(--border-color);
   white-space: nowrap;
   cursor: pointer;
   user-select: none;
@@ -728,15 +682,15 @@ table.data-table th {
 }
 
 table.data-table th:hover {
-  background: #e2e8f0;
+  background: var(--bg-subtle);
 }
 
 table.data-table td {
   padding: 6px 10px;
-  border-bottom: 1px solid rgba(15, 23, 42, 0.1);
-  border-right: 1px solid rgba(15, 23, 42, 0.06);
+  border-bottom: 1px solid var(--border-color);
+  border-right: 1px solid color-mix(in srgb, var(--border-color) 60%, transparent);
   vertical-align: top;
-  color: #0f172a;
+  color: var(--text-main);
 }
 
 /* Sticky first column so player/status stays visible when scrolling horizontally on mobile */
@@ -744,7 +698,7 @@ table.data-table th:first-child {
   position: sticky;
   left: 0;
   z-index: 4;
-  background: #e2e8f0;
+  background: var(--bg-subtle);
 }
 
 table.data-table td:first-child {
@@ -801,13 +755,13 @@ tr.row-unpaid {
 }
 
 tr.row-medical {
-  color: #8b0000;
+  color: var(--medical-text);
 }
 tr.row-medical td {
-  color: #7f0000;
+  color: var(--medical-text-strong);
 }
 tr.row-unpaid.row-medical td {
-  color: #520000;
+  color: var(--medical-text-unpaid);
 }
 
 /* Team sheets tab (#20) */
@@ -828,7 +782,7 @@ tr.row-unpaid.row-medical td {
 .team-select-dropdown {
   min-width: 220px;
   padding: 4px 8px;
-  border: 1px solid #94a3b8;
+  border: 1px solid var(--border-control);
   border-radius: 4px;
 }
 
@@ -852,9 +806,9 @@ tr.row-unpaid.row-medical td {
 .key-chip {
   padding: 2px 8px;
   border-radius: 4px;
-  border: 1px solid rgba(15, 23, 42, 0.2);
+  border: 1px solid var(--border-control);
   font-size: 12px;
-  color: #0f172a;
+  color: var(--text-main);
 }
 
 .key-chip.chip-both {
@@ -901,7 +855,7 @@ tr.row-unpaid.row-medical td {
 .map-new-team-input {
   padding: 4px 8px;
   width: 180px;
-  border: 1px solid #94a3b8;
+  border: 1px solid var(--border-control);
   border-radius: 4px;
 }
 
@@ -921,7 +875,7 @@ tr.row-unpaid.row-medical td {
   flex: 1;
   min-width: 200px;
   padding: 4px 8px;
-  border: 1px solid #94a3b8;
+  border: 1px solid var(--border-control);
   border-radius: 4px;
 }
 
@@ -939,7 +893,7 @@ tr.selected-mapping-row {
 
 .wa-team-select {
   padding: 4px 8px;
-  border: 1px solid #94a3b8;
+  border: 1px solid var(--border-control);
   border-radius: 4px;
 }
 
@@ -988,7 +942,7 @@ tr.selected-mapping-row {
 }
 
 .detail-empty-note {
-  color: #64748b;
+  color: var(--text-muted);
   margin: 4px 0;
 }
 
@@ -1054,9 +1008,9 @@ tr.selected-mapping-row {
 
 /* Status bar footer */
 .status-footer {
-  background: #e2e8f0;
+  background: var(--bg-subtle);
   border-top: 1px solid var(--border-color);
-  padding: 4px 14px;
+  padding: 4px var(--nt-inset);
   font-size: 12.5px;
   color: var(--text-main);
   display: flex;
@@ -1098,7 +1052,7 @@ tr.selected-mapping-row {
 .modal-header {
   padding: 12px 16px;
   background: var(--brand-primary);
-  color: #ffffff;
+  color: var(--on-brand);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1110,9 +1064,9 @@ tr.selected-mapping-row {
 }
 
 .modal-header button {
-  background: rgba(255, 255, 255, 0.15);
-  color: #ffffff;
-  border-color: rgba(255, 255, 255, 0.35);
+  background: color-mix(in srgb, var(--on-brand) 14%, transparent);
+  color: var(--on-brand);
+  border-color: color-mix(in srgb, var(--on-brand) 40%, transparent);
   padding: 4px 10px;
   min-height: 36px;
 }
@@ -1137,7 +1091,7 @@ tr.selected-mapping-row {
 
 .detail-section-heading {
   background: var(--brand-primary);
-  color: #ffffff;
+  color: var(--on-brand);
   padding: 4px 8px;
   font-weight: 700;
   font-size: 13px;
@@ -1211,7 +1165,7 @@ tr.selected-mapping-row {
 .progress-bar-outer {
   width: 100%;
   height: 14px;
-  background: #e2e8f0;
+  background: var(--bg-subtle);
   border-radius: 7px;
   overflow: hidden;
   margin: 8px 0;
@@ -1237,35 +1191,9 @@ tr.selected-mapping-row {
     min-height: 42px;
   }
 
-  button,
-  .app-nav-actions a.nav-download-link {
+  :where(main, .modal-backdrop) button {
     min-height: 40px;
     padding: 8px 12px;
-  }
-
-  .app-header {
-    padding: 8px 10px;
-  }
-
-  .app-brand h1 {
-    font-size: 15px;
-  }
-
-  /* Horizontal swipeable nav buttons on small screens */
-  .app-nav-actions {
-    width: 100%;
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-    padding-bottom: 2px;
-  }
-
-  .app-nav-actions button,
-  .app-nav-actions a.nav-download-link {
-    white-space: nowrap;
-    flex-shrink: 0;
-    min-height: 34px;
-    padding: 4px 10px;
   }
 
   .gdpr-banner {
@@ -1282,12 +1210,10 @@ tr.selected-mapping-row {
   }
 
   .steps-grid {
-    padding: 8px 10px 4px;
     gap: 8px;
   }
 
   .steps-collapsed-bar {
-    margin: 6px 10px 4px;
     padding: 8px 10px;
   }
 
@@ -1310,30 +1236,12 @@ tr.selected-mapping-row {
     min-height: 40px;
     display: flex;
     align-items: center;
-    background: #ffffff;
+    background: var(--bg-surface);
   }
 
-  .tabs-container {
-    padding: 0 8px 8px;
-  }
 
-  /* Swipeable single-row tab bar for the 5 tabs */
-  .tablist {
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
-  }
 
-  .tablist::-webkit-scrollbar {
-    display: none;
-  }
 
-  .tab-btn {
-    flex-shrink: 0;
-    padding: 9px 12px;
-    font-size: 13.5px;
-  }
 
   .tabpanel {
     padding: 8px;
@@ -1404,7 +1312,7 @@ tr.selected-mapping-row {
   .detail-dl dd {
     margin-bottom: 8px;
     padding-bottom: 6px;
-    border-bottom: 1px solid #f1f5f9;
+    border-bottom: 1px solid var(--border-color);
   }
 
   .whatsapp-textarea {

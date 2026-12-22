@@ -1,6 +1,7 @@
 /**
  * Generates shared parity test fixtures (invented sample FA and Thrive exports + expected JSON output)
- * so both the Python test suite and the TypeScript (Vitest) test suite verify identical results.
+ * whose expected results (parity/expected_parity.json) were recorded from the retired Python engine, so the web app
+ * still gives exactly the answers the Windows app gave.
  * Never put real player data in tests.
  */
 import ExcelJS from 'exceljs';

@@ -1,6 +1,8 @@
 # Architecture
 
-Thrive Player Recon is a single-user Windows desktop tool. It reads two Excel exports, compares them, and writes Excel files. It has no server, no database and no network access.
+Thrive Player Recon is a single-user web app that runs entirely in the browser. It reads two Excel exports, compares them, and writes Excel files. It has no server side, no database and no network access once the page has loaded.
+
+Until December 2026 there was also a Windows desktop version (Python and tkinter). It was retired because the web app does everything it did; see [decision 14](decisions.md#14-retire-the-windows-desktop-app).
 
 ## Contents
 
@@ -8,8 +10,8 @@ Thrive Player Recon is a single-user Windows desktop tool. It reads two Excel ex
 | --- | --- |
 | [C4 context](c4-context.md) | The tool, the people who use it and the systems the data comes from |
 | [C4 containers](c4-container.md) | The deployable parts and the files they read and write |
-| [C4 components](c4-component.md) | The building blocks inside the reconciliation engine and the GUI |
-| [Deployment and pipeline](c4-deployment.md) | Where the tool runs and how the exe is built and released |
+| [C4 components](c4-component.md) | The building blocks inside the reconciliation engine and the web app |
+| [Deployment and pipeline](c4-deployment.md) | Where the tool runs and how the web app is built and released |
 | [Runtime flow](runtime-reconcile.md) | What happens from clicking Reconcile to exporting team files |
 | [Data model](data-model.md) | The records and result objects |
 | [Matching algorithm](matching-algorithm.md) | Scoring, pairing and the data quality rules |
@@ -31,15 +33,15 @@ It does not change data in either system. Corrections are made by a person in th
 
 | Attribute | How the design supports it |
 | --- | --- |
-| Usable by non-technical volunteers | Single exe, guided three-step workflow, plain-English results, help, tooltips, finds the latest exports and corrects swapped files |
+| Usable by non-technical volunteers | Opens in any browser with nothing to install, guided three-step workflow, plain-English results, help, tooltips, drag and drop, and corrects swapped files |
 | Privacy | All processing is local. No network calls, no telemetry. Settings hold file paths and team mappings only. Medical details can be left out. One file per team limits what each manager receives. A permanent banner and a warning on every export keep the obligations in view |
 | Trustworthy results | Only an exact name and date of birth counts as matched. Every difference is shown with both values so a person confirms it |
-| Maintainable | The engine has no GUI code. A single module holds each concern. Version is defined once |
-| Portable | Standard library plus openpyxl. Builds to one exe with no installer |
+| Maintainable | The engine has no screen code. A single module holds each concern. One implementation, checked against recorded results |
+| Portable | A static site: hosted, or run offline from the zip. Windows, Mac, Chromebook and tablet |
 
 ## Constraints
 
-- The users are volunteers on ordinary Windows PCs, so no installer, runtime or admin rights can be assumed
+- The users are volunteers on ordinary computers, so no installer, runtime or admin rights can be assumed
 - Thrive has no FAN ID, so players must be matched on name and date of birth
 - The export layouts belong to the FA and Thrive and can change. Columns are found by heading to tolerate this
 - The data is about children and includes medical details, which sets the privacy approach
@@ -48,9 +50,7 @@ It does not change data in either system. Corrections are made by a person in th
 
 - There are no manual match overrides yet. A "Check match" row can only be cleared by correcting the source system
 - Two different players with the same name and date of birth cannot be told apart
-- The exe is not code signed, so Windows SmartScreen may warn on first run
 - The tool reads a snapshot. Results are only as current as the exports
-- There are no unit tests yet. The pipeline runs a start-up self-test of the built exe only
 
 ## Glossary
 

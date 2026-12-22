@@ -33,7 +33,7 @@ Each name part is scored from 0 to 1 after removing case, accents and punctuatio
 | Close typo, similarity at or above the fuzziness setting | similarity x 0.90 | Walker and Walked |
 | Anything else | 0 | Not a candidate |
 
-The nickname table is `NICKNAMES` in `reconcile_core.py`. The fuzziness setting defaults to 0.80 and can be changed in the app between 0.60 and 1.00.
+The nickname table is `NICKNAMES` in `reconcile_core.ts`. The fuzziness setting defaults to 0.80 and can be changed in the app between 0.60 and 1.00.
 
 ## Date of birth scoring
 
